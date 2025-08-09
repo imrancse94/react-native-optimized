@@ -1,31 +1,24 @@
 import React, { useRef, useCallback, useEffect } from 'react';
 import { View, FlatList, ActivityIndicator, Text, StyleSheet } from 'react-native';
-
+import axios from "axios";
 // Enhanced fake API service with pagination support
 const fakeApi = {
   getItems: async (page, pageSize = 20) => {
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
-    const items = [];
-    const totalItems = 2000; // Simulating 200 items total in backend
-    const startIndex = (page - 1) * pageSize;
-    
-    // If requested page is beyond available data
-    if (startIndex >= totalItems) {
-      return { items: [], total: totalItems };
-    }
-    
-    for (let i = 0; i < pageSize && startIndex + i < totalItems; i++) {
-      items.push({
-        id: `${startIndex + i}`,
-        text: `Item ${startIndex + i + 1}`,
-        details: `Details for item ${startIndex + i + 1}`,
-        value: Math.floor(Math.random() * 1000)
-      });
-    }
-    
-    return { items, total: totalItems };
+  try {
+    const response = await axios.get("http://192.168.0.179:3000/items", {
+      params: { page, pageSize },
+    });
+
+    return {
+      items: response.data.items || [],
+      total: response.data.total || 0,
+    };
+  } catch (err) {
+    console.error("Failed to fetch items:", err);
+    return { items: [], total: 0 };
   }
+}
+
 };
 
 const PaginatedInfiniteScroll = () => {
