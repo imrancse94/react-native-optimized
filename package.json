@@ -7,16 +7,21 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "bundle-android": "react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res"
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "^5.1.8",
     "@react-native/new-app-screen": "0.80.2",
     "axios": "^1.11.0",
+    "date-fns": "^4.1.0",
+    "lodash": "^4.17.21",
     "react": "19.1.0",
     "react-native": "0.80.2",
+    "react-native-calendars": "^1.1313.0",
     "react-native-gesture-handler": "^2.28.0",
     "react-native-reanimated": "^4.0.2",
+    "react-native-webrtc": "^124.0.6",
     "react-native-worklets": "0.4.0"
   },
   "devDependencies": {
