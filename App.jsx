@@ -13,6 +13,7 @@ import WebRTCBroadcaster from './src/components/streaming/WebRTCBroadcaster';
 
 import { PermissionsAndroid } from "react-native";
 import { useEffect } from 'react';
+import CustomCalendar from './src/components/CustomCalendar';
 
 async function requestPermissions() {
   await PermissionsAndroid.requestMultiple([
@@ -27,7 +28,7 @@ function App() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Calendar />
+      <CustomCalendar />
     </SafeAreaView>
   );
 }
